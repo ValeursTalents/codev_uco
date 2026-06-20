@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Co-développement professionnel — UCO Angers</title>
+<meta name="description" content="Un dispositif volontaire de co-développement professionnel pour les managers de l'UCO Angers.">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+:root{
+  --navy:#263447;
+  --navy-dark:#1C2B3A;
+  --steel:#7B8EAD;
+  --steel2:#5B7FA6;
+  --light-blue:#A8B8CC;
+  --bg:#F2F5F8;
+  --white:#FFFFFF;
+  --text:#1F2D3D;
+  --muted:#4D6070;
+  --border:#D0DCE8;
+  --radius:10px;
+}
+body{font-family:"Segoe UI",Calibri,Arial,sans-serif;color:var(--text);background:var(--white);line-height:1.65;font-size:16px;}
+
+/* ── NAV ─────────────────────────────────────────── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 6px rgba(38,52,71,0.08);
+  padding:0 2rem;height:62px;
+  display:flex;align-items:center;gap:1.5rem;
+}
+.nav-logo{height:38px;width:auto;display:block;}
+.nav-sep{width:1px;height:26px;background:var(--border);}
+.nav-links{display:flex;gap:1.5rem;flex:1;}
+nav a{color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s;}
+nav a:hover{color:var(--navy);}
+.nav-cta{
+  background:var(--navy);color:var(--white)!important;
+  padding:.45rem 1.2rem;border-radius:6px;font-size:.85rem;
+  white-space:nowrap;
+}
+.nav-cta:hover{background:var(--steel2)!important;}
+
+/* ── SECTIONS ─────────────────────────────────────── */
+section{padding:4.5rem 2rem;}
+.container{max-width:1080px;margin:0 auto;}
+.container-narrow{max-width:800px;margin:0 auto;}
+h2{font-size:1.8rem;font-weight:700;color:var(--navy);margin-bottom:.4rem;}
+.sub{font-size:1rem;color:var(--muted);font-style:italic;margin-bottom:2.25rem;}
+
+/* ── HERO ─────────────────────────────────────────── */
+#hero{background:linear-gradient(135deg,#1C2B3A 0%,#263447 65%,#35486A 100%);padding:3.5rem 2rem 4rem;}
+.hero-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(123,142,173,.18);color:var(--light-blue);
+  border:1px solid rgba(168,184,204,.28);border-radius:20px;
+  padding:4px 14px;font-size:.8rem;font-weight:500;margin-bottom:1rem;
+}
+.hero-title{font-size:2.15rem;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:1rem;}
+.hero-tagline{color:var(--light-blue);font-size:1.05rem;font-style:italic;margin-bottom:1.75rem;line-height:1.5;}
+.hero-pills{display:flex;gap:.6rem;flex-wrap:wrap;}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.1);color:var(--light-blue);
+  border:1px solid rgba(168,184,204,.25);border-radius:20px;
+  padding:4px 12px;font-size:.8rem;
+}
+.video-outer{border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:rgba(0,0,0,.35);border:1px solid rgba(123,142,173,.3);}
+.video-outer iframe{width:100%;height:100%;display:block;border:none;}
+.video-caption{text-align:center;color:var(--light-blue);font-size:.78rem;margin-top:.55rem;font-style:italic;}
+
+/* ── DÉFINITION ───────────────────────────────────── */
+#definition{background:var(--white);}
+.quote-box{
+  background:var(--navy);color:var(--light-blue);
+  border-radius:var(--radius);padding:1.2rem 1.75rem;
+  font-style:italic;font-size:1.05rem;text-align:center;
+  margin-bottom:2rem;
+}
+.quote-box strong{color:var(--white);}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;}
+.card-num{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--navy);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.9rem;margin-bottom:.8rem;
+}
+.card h3{font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:.4rem;}
+.card p{font-size:.9rem;color:var(--muted);line-height:1.55;}
+
+/* ── 6 ÉTAPES ─────────────────────────────────────── */
+#etapes{background:var(--bg);}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.step{border-radius:var(--radius);padding:1.4rem;color:var(--white);}
+.step-big{font-size:2.2rem;font-weight:700;opacity:.4;line-height:1;margin-bottom:.5rem;}
+.step h3{font-size:1rem;font-weight:600;margin-bottom:.4rem;}
+.step p{font-size:.875rem;opacity:.92;line-height:1.45;}
+
+/* ── FORMAT ───────────────────────────────────────── */
+#format{background:var(--white);}
+.format-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-bottom:1rem;}
+.fcard{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem 1.4rem;display:flex;gap:1rem;align-items:flex-start;}
+.fcard-icon{
+  min-width:46px;height:46px;border-radius:50%;
+  background:var(--navy);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;font-weight:700;
+}
+.fcard-label{font-size:.78rem;color:var(--muted);margin-bottom:2px;}
+.fcard-value{font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.fcard-detail{font-size:.82rem;color:var(--muted);}
+.format-banner{
+  background:var(--steel);color:var(--white);
+  border-radius:8px;padding:.8rem 1.4rem;
+  text-align:center;font-size:.9rem;font-weight:500;
+}
+
+/* ── BÉNÉFICES ────────────────────────────────────── */
+#benefices{background:var(--bg);}
+.ben-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.ben-col-header{
+  border-radius:8px;padding:.65rem 1rem;
+  text-align:center;font-weight:600;font-size:.9rem;
+  color:var(--white);margin-bottom:.8rem;
+}
+.ben-item{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:8px;padding:.7rem 1rem;
+  font-size:.88rem;color:var(--text);margin-bottom:.5rem;
+}
+
+/* ── QUI ANIME ────────────────────────────────────── */
+#animateur{background:var(--white);}
+.anim-card{
+  display:flex;align-items:center;gap:2rem;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:12px;padding:2rem;max-width:720px;
+}
+.anim-avatar{
+  min-width:80px;height:80px;border-radius:50%;
+  background:var(--steel);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;font-weight:700;
+}
+.anim-name{font-size:1.15rem;font-weight:700;color:var(--navy);margin-bottom:.3rem;}
+.anim-role{font-size:.88rem;color:var(--steel);margin-bottom:.55rem;}
+.anim-bio{font-size:.88rem;color:var(--muted);line-height:1.55;}
+
+/* ── FACTEURS CLÉS ────────────────────────────────── */
+#facteurs{background:var(--navy);padding:4.5rem 2rem;}
+#facteurs h2{color:var(--white);}
+#facteurs .sub{color:var(--light-blue);}
+.kfs-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;}
+.kfs-card{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(168,184,204,.2);
+  border-radius:var(--radius);padding:1.3rem .8rem;text-align:center;
+}
+.kfs-circle{
+  width:54px;height:54px;border-radius:50%;
+  background:rgba(123,142,173,.32);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.35rem;font-weight:700;color:var(--white);
+  margin:0 auto .8rem;
+}
+.kfs-card h3{font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:.5rem;}
+.kfs-card p{font-size:.78rem;color:var(--light-blue);line-height:1.45;}
+
+/* ── FAQ ──────────────────────────────────────────── */
+#faq{background:var(--white);}
+.faq-item{border:1px solid var(--border);border-radius:8px;margin-bottom:.5rem;overflow:hidden;}
+.faq-q{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 1.3rem;cursor:pointer;
+  font-weight:600;font-size:.95rem;color:var(--navy);
+  background:var(--bg);user-select:none;transition:background .15s;
+}
+.faq-q:hover{background:#E3EDF5;}
+.chevron{font-size:1rem;color:var(--steel);transition:transform .3s;flex-shrink:0;margin-left:1rem;}
+.faq-q.open .chevron{transform:rotate(180deg);}
+.faq-a{
+  display:none;padding:1rem 1.3rem;
+  font-size:.9rem;color:var(--muted);background:var(--white);line-height:1.6;
+}
+.faq-a.open{display:block;}
+
+/* ── INSCRIPTION ──────────────────────────────────── */
+#inscription{background:var(--bg);}
+.inscr-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+.dl-box{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:12px;padding:1.75rem;text-align:center;
+}
+.dl-box h3{font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:.5rem;}
+.dl-box p{font-size:.88rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.55;}
+.btn-dl{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--navy);color:var(--white);
+  border-radius:8px;padding:.7rem 1.5rem;
+  font-size:.9rem;font-weight:600;text-decoration:none;
+  transition:background .2s;
+}
+.btn-dl:hover{background:var(--steel2);}
+.contact-box h3{font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:1rem;}
+.ccard{
+  background:var(--navy);border-radius:var(--radius);
+  padding:1.1rem 1.3rem;display:flex;align-items:center;
+  gap:1rem;margin-bottom:.75rem;
+}
+.ccard-icon{font-size:1.4rem;flex-shrink:0;}
+.ccard-label{font-size:.75rem;color:var(--light-blue);margin-bottom:2px;}
+.ccard-name{font-size:.95rem;font-weight:600;color:var(--white);margin-bottom:2px;}
+.ccard a{color:var(--steel);text-decoration:none;font-size:.9rem;transition:color .2s;}
+.ccard a:hover{color:var(--light-blue);}
+
+/* ── FOOTER ───────────────────────────────────────── */
+footer{background:#1A2535;padding:1.5rem 2rem;}
+.foot-inner{
+  max-width:1080px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.foot-logo{height:28px;width:auto;}
+footer p{color:var(--light-blue);font-size:.82rem;}
+footer a{color:var(--steel);text-decoration:none;font-size:.82rem;}
+
+/* ── RESPONSIVE ───────────────────────────────────── */
+@media(max-width:800px){
+  .hero-inner,.cards3,.steps-grid,.format-grid,.ben-grid,.kfs-grid,.inscr-grid{grid-template-columns:1fr;}
+  .anim-card{flex-direction:column;align-items:flex-start;}
+  nav .nav-links{display:none;}
+  h2{font-size:1.5rem;}
+  .hero-title{font-size:1.7rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ───────── NAV STICKY ───────── -->
+<nav>
+  <img src="logo.png" alt="UCO Angers" class="nav-logo" onerror="this.style.display='none'">
+  <div class="nav-sep"></div>
+  <div class="nav-links">
+    <a href="#hero">La vidéo</a>
+    <a href="#definition">Le CODEV</a>
+    <a href="#etapes">Les étapes</a>
+    <a href="#format">Format</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#inscription" class="nav-cta">Manifester mon intérêt</a>
+</nav>
+
+<!-- ───────── HERO ───────── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">&#128274; Dispositif volontaire</div>
+      <h1 class="hero-title">Le co-développement professionnel à l'UCO</h1>
+      <p class="hero-tagline">Continuer à grandir avec ceux qui vivent la même réalité que vous.</p>
+      <div class="hero-pills">
+        <span class="pill">&#128101; 6 à 8 managers</span>
+        <span class="pill">&#128197; 6 séances / an</span>
+        <span class="pill">&#9201; 2h / séance</span>
+      </div>
+    </div>
+    <div>
+      <div class="video-outer">
+        <iframe
+          src="https://www.youtube.com/embed/X76wxdXwnJw"
+          title="CODEV UCO — Le mot du facilitateur"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="video-caption">Le mot du facilitateur — Mickael Loeuille, formateur en management UCO</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── DÉFINITION ───────── -->
+<section id="definition">
+  <div class="container">
+    <h2>Qu'est-ce que le CODEV ?</h2>
+    <p class="sub">Co-développement professionnel — une méthode éprouvée d'apprentissage entre pairs</p>
+
+    <div class="quote-box">
+      <strong>"L'expérience de chacun est une ressource pour tous."</strong><br>
+      Adrien Payette &amp; Claude Champagne, créateurs de la méthode (Canada, années 1980)
+    </div>
+
+    <div class="cards3">
+      <div class="card">
+        <div class="card-num">1</div>
+        <h3>Un groupe de pairs</h3>
+        <p>6 à 8 managers de l'UCO se réunissent régulièrement dans un cadre bienveillant et confidentiel.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">2</div>
+        <h3>Une situation réelle</h3>
+        <p>À chaque séance, un manager apporte une vraie problématique : décision difficile, défi d'équipe, situation complexe.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">3</div>
+        <h3>Une intelligence collective</h3>
+        <p>Le groupe se transforme en équipe de consultants : écoute, questionnement, partage de vécus, pistes d'action.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 6 ÉTAPES ───────── -->
+<section id="etapes">
+  <div class="container">
+    <h2>Les 6 étapes d'une séance</h2>
+    <p class="sub">Une structure rassurante qui guide chaque session de 2 heures</p>
+    <div class="steps-grid">
+      <div class="step" style="background:#263447;">
+        <div class="step-big">1</div>
+        <h3>Exposé</h3>
+        <p>Le manager « client » présente sa situation au groupe</p>
+      </div>
+      <div class="step" style="background:#35486A;">
+        <div class="step-big">2</div>
+        <h3>Clarification</h3>
+        <p>Les « consultants » posent des questions pour bien comprendre</p>
+      </div>
+      <div class="step" style="background:#5B7FA6;">
+        <div class="step-big">3</div>
+        <h3>Contrat</h3>
+        <p>Le client précise exactement ce qu'il attend du groupe</p>
+      </div>
+      <div class="step" style="background:#7B8EAD;">
+        <div class="step-big">4</div>
+        <h3>Consultation</h3>
+        <p>Idées, vécus et pistes d'action partagés par tous les participants</p>
+      </div>
+      <div class="step" style="background:#8FA3BF;">
+        <div class="step-big">5</div>
+        <h3>Synthèse</h3>
+        <p>Le client retient ce qui l'aide et formalise son plan d'action</p>
+      </div>
+      <div class="step" style="background:#A8B8CC;">
+        <div class="step-big">6</div>
+        <h3>Régulation</h3>
+        <p>Le groupe réfléchit ensemble aux apprentissages collectifs</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── FORMAT UCO ───────── -->
+<section id="format">
+  <div class="container">
+    <h2>Le format du CODEV UCO</h2>
+    <p class="sub">Un dispositif structuré, accessible et progressif</p>
+    <div class="format-grid">
+      <div class="fcard">
+        <div class="fcard-icon">6&#8202;à&#8202;8</div>
+        <div>
+          <div class="fcard-label">Participants</div>
+          <div class="fcard-value">6 à 8 managers</div>
+          <div class="fcard-detail">Groupe stable pour des échanges en profondeur et une confiance durable</div>
+        </div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon">6&#8202;&#215;</div>
+        <div>
+          <div class="fcard-label">Fréquence</div>
+          <div class="fcard-value">6 séances / an</div>
+          <div class="fcard-detail">Cadence régulière qui construit la confiance et l'ancrage collectif</div>
+        </div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon">2h</div>
+        <div>
+          <div class="fcard-label">Durée</div>
+          <div class="fcard-value">2 heures / séance</div>
+          <div class="fcard-detail">Format efficace et respectueux des agendas chargés</div>
+        </div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon" style="font-size:.7rem;">PRÉSEN&#8209;TIEL</div>
+        <div>
+          <div class="fcard-label">Mode</div>
+          <div class="fcard-value">Présentiel</div>
+          <div class="fcard-detail">Distanciel possible selon les contraintes de chacun</div>
+        </div>
+      </div>
+    </div>
+    <div class="format-banner">
+      Animation : coach facilitateur au démarrage &nbsp;&#8594;&nbsp; auto-animation progressive à tour de rôle
+    </div>
+  </div>
+</section>
+
+<!-- ───────── BÉNÉFICES ───────── -->
+<section id="benefices">
+  <div class="container">
+    <h2>Ce que vous y gagnez</h2>
+    <p class="sub">Des bénéfices concrets pour vous et pour l'UCO</p>
+    <div class="ben-grid">
+      <div>
+        <div class="ben-col-header" style="background:#263447;">Pour vous, manager</div>
+        <div class="ben-item">&#9658; Prendre du recul sur vos pratiques managériales</div>
+        <div class="ben-item">&#9658; Bénéficier de l'expérience collective de vos pairs</div>
+        <div class="ben-item">&#9658; Développer l'écoute active et le questionnement</div>
+        <div class="ben-item">&#9658; Un espace confidentiel pour les situations sensibles</div>
+        <div class="ben-item">&#9658; Repartir avec des pistes d'action concrètes</div>
+      </div>
+      <div>
+        <div class="ben-col-header" style="background:#7B8EAD;">Pour l'UCO</div>
+        <div class="ben-item">&#9658; Renforcer la cohésion du corps managérial</div>
+        <div class="ben-item">&#9658; Cultiver une culture d'apprentissage continu</div>
+        <div class="ben-item">&#9658; Favoriser les liens transversaux entre services</div>
+        <div class="ben-item">&#9658; Offrir un espace de respiration et de convivialité</div>
+        <div class="ben-item">&#9658; Développer l'autonomie et la maturité managériale</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── QUI ANIME ───────── -->
+<section id="animateur">
+  <div class="container">
+    <h2>Qui anime le CODEV ?</h2>
+    <p class="sub">Un facilitateur que vous connaissez déjà</p>
+    <div class="anim-card">
+      <div class="anim-avatar">ML</div>
+      <div>
+        <div class="anim-name">Mickael Loeuille</div>
+        <div class="anim-role">Formateur en management — 5 principes du management (CEE)</div>
+        <p class="anim-bio">Pour la grande majorité d'entre vous, nous nous sommes déjà rencontrés en formation. Le CODEV est un prolongement naturel de ce travail : il s'appuie sur vos expériences réelles et sur la dynamique de groupe pour continuer à grandir ensemble. Au démarrage, j'accompagne le groupe en tant que facilitateur. Progressivement, c'est vous qui prenez le relais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── FACTEURS CLÉS ───────── -->
+<section id="facteurs">
+  <div class="container">
+    <h2>Facteurs clés de succès</h2>
+    <p class="sub">5 conditions pour que le CODEV révèle tout son potentiel</p>
+    <div class="kfs-grid">
+      <div class="kfs-card">
+        <div class="kfs-circle">R</div>
+        <h3>Régularité</h3>
+        <p>Honorer les séances même lorsque le calendrier est chargé — la régularité construit la confiance</p>
+      </div>
+      <div class="kfs-card">
+        <div class="kfs-circle">C</div>
+        <h3>Confiance</h3>
+        <p>Accepter la vulnérabilité et garantir la confidentialité absolue de tous les échanges</p>
+      </div>
+      <div class="kfs-card">
+        <div class="kfs-circle">E</div>
+        <h3>Égalité</h3>
+        <p>Aucune hiérarchie dans le groupe — manager N ou N+1, on est ici des pairs</p>
+      </div>
+      <div class="kfs-card">
+        <div class="kfs-circle">G</div>
+        <h3>Engagement</h3>
+        <p>Venir avec une vraie situation, pas une vitrine — l'authenticité est la matière première</p>
+      </div>
+      <div class="kfs-card">
+        <div class="kfs-circle">B</div>
+        <h3>Bienveillance</h3>
+        <p>Questionner sans juger, contribuer sans imposer ses solutions</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── FAQ ───────── -->
+<section id="faq">
+  <div class="container-narrow">
+    <h2>Questions fréquentes</h2>
+    <p class="sub">Tout ce que vous devez savoir avant de vous inscrire</p>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Est-ce obligatoire ?<span class="chevron">&#9660;</span></div>
+      <div class="faq-a">Non. La participation au groupe de co-développement est entièrement volontaire. C'est d'ailleurs ce qui en fait la force : l'engagement de chacun repose sur une démarche personnelle et sincère.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Faut-il avoir un problème grave pour participer ?<span class="chevron">&#9660;</span></div>
+      <div class="faq-a">Absolument pas. On peut apporter une situation en cours, une décision à prendre, une relation d'équipe à améliorer, ou même une réussite dont on veut comprendre les ressorts. Toute situation professionnelle mérite d'être travaillée en groupe.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">La confidentialité est-elle garantie ?<span class="chevron">&#9660;</span></div>
+      <div class="faq-a">Oui. La confidentialité est une règle fondamentale et non négociable du co-développement. Ce qui se dit dans le groupe reste dans le groupe. C'est la condition d'un partage authentique.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Qui anime les séances ?<span class="chevron">&#9660;</span></div>
+      <div class="faq-a">Au démarrage, Mickael Loeuille accompagne le groupe en tant que coach facilitateur. Progressivement, les participants apprennent à s'auto-animer, le rôle d'animateur tournant d'une séance à l'autre.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Quel investissement en temps ?<span class="chevron">&#9660;</span></div>
+      <div class="faq-a">6 séances de 2h par an, soit 12h annuelles. La régularité est clé pour que le groupe gagne en profondeur et en confiance mutuelle. Un engagement raisonnable et structuré.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Le distanciel est-il possible ?<span class="chevron">&#9660;</span></div>
+      <div class="faq-a">Oui. Le présentiel est privilégié pour la qualité des échanges, mais certaines séances peuvent se tenir à distance selon les contraintes de chacun.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── INSCRIPTION ───────── -->
+<section id="inscription">
+  <div class="container">
+    <h2>Je participe</h2>
+    <p class="sub">Téléchargez la présentation ou contactez directement notre interlocutrice RH</p>
+    <div class="inscr-grid">
+      <div class="dl-box">
+        <h3>Présentation complète</h3>
+        <p>Retrouvez l'ensemble des informations sur le co-développement professionnel dans le document de présentation.</p>
+        <a href="codev.pdf" class="btn-dl" download>&#11015; Télécharger la présentation</a>
+      </div>
+      <div class="contact-box">
+        <h3>Pour manifester votre intérêt</h3>
+        <div class="ccard">
+          <span class="ccard-icon">&#128222;</span>
+          <div>
+            <div class="ccard-label">Par téléphone</div>
+            <div class="ccard-name">Hermine Granelli</div>
+            <a href="tel:0241816540">02 41 81 65 40</a>
+          </div>
+        </div>
+        <div class="ccard">
+          <span class="ccard-icon">&#9993;</span>
+          <div>
+            <div class="ccard-label">Par email</div>
+            <div class="ccard-name">Hermine Granelli</div>
+            <a href="mailto:hgranell@uco.fr">hgranell@uco.fr</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── FOOTER ───────── -->
+<footer>
+  <div class="foot-inner">
+    <img src="logo.png" alt="UCO Angers" class="foot-logo" onerror="this.style.display='none'">
+    <p>Université Catholique de l'Ouest — UCO Angers</p>
+    <a href="https://www.uco.fr" target="_blank" rel="noopener">www.uco.fr</a>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(el){
+  const ans=el.nextElementSibling;
+  const was=ans.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a=>a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(q=>q.classList.remove('open'));
+  if(!was){ans.classList.add('open');el.classList.add('open');}
+}
+</script>
+
+</body>
+</html>
